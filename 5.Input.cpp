@@ -1,5 +1,3 @@
-
-// JUNAYED HASAN
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -25,26 +23,26 @@ int main() {
         while (i < line.length()) {
             // Skip existing multi-line comment
             if (insideMulti) {
-                if (i + 1 < line.length() &&
-                    line[i] == '*' && line[i + 1] == '/') {
+                if (i + 1 < line.length() && line[i] == '*' && line[i + 1] == '/') {
                     insideMulti = false;
                     i += 2;
-                } else i++;
+                } else {
+                    i++;
+                }
             }
             // Detect single-line comments
-            else if (i + 1 < line.length() &&
-                     line[i] == '/' && line[i + 1] == '/') {
+            else if (i + 1 < line.length() && line[i] == '/' && line[i + 1] == '/') {
                 singleLine++;
                 break;
             }
             // Detect multi-line comment openings
-            else if (i + 1 < line.length() &&
-                     line[i] == '/' && line[i + 1] == '*') {
+            else if (i + 1 < line.length() && line[i] == '/' && line[i + 1] == '*') {
                 multiLine++;
                 insideMulti = true;
                 i += 2;
+            } else {
+                i++;
             }
-            else i++;
         }
     }
 
@@ -54,3 +52,22 @@ int main() {
 
     return 0;
 }
+
+/*
+--- Sample 5.Input.txt ---
+#include <iostream>
+using namespace std;
+
+// This is a single-line comment
+int main() {
+    cout << "Hello World"; // Print a message
+    /*
+    This is a multi-line comment.
+    It continues on another line.
+    */
+    //cout << "C++ Programming";
+    /* Another multi-line comment */
+    // End of the program
+    //return 0;
+//}
+//*/
